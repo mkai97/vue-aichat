@@ -79,7 +79,7 @@ export const useMakeAutosuggestion = (
         return response
       }
     } catch (error) {
-      if (error.name === 'AbortError') {
+  if (error instanceof Error && error.name === 'AbortError') {
         console.log('请求被取消')
         return
       }
